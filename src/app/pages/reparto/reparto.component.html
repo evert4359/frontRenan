@@ -1,0 +1,170 @@
+<section class="content" style="padding-left: 6px;padding-right: 6px;">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Reparto</h3>
+      <!-- <div class="card-tools">
+        <button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+          <i class="fas fa-minus"></i></button>
+        <button type="button" class="btn btn-tool" data-card-widget="remove" data-toggle="tooltip" title="Remove">
+          <i class="fas fa-times"></i></button>
+      </div> -->
+    </div>
+    <div class="card-body">
+
+      <form [formGroup]="formReparto">
+        <div class="form-row">
+          <div class="form-row col-md-6">
+            <!-- <div class="form-group">
+                <button type="button" class="btn-primary btn-sm" data-toggle="modal"
+                data-target="#modal-default" style="margin-right: 3px;"
+                >Nuevo</button>
+             </div> -->
+            <div class="form-group">
+              <button type="button" class="btn-info btn-sm" style="margin-right: 3px;" title="Listar"
+                (click)="programacionReparto()">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+            <div class="form-group">
+              <button type="button" class="btn-success btn-sm" data-toggle="modal" title="Exportar a Excel"
+                (click)="exportarRepartoExcel()" tyle="margin-right: 3px;">
+                <i class="fa fa-file-excel"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-2">
+            <label for="inputEmail4" style="margin-bottom: 2px; font-size: 12px;">Fecha Inicio</label>
+            <input [min]="minDate" [max]="minDate" style="height: 30px; font-size: 12px;" type="date"
+              class="form-control" id="fechaInicio" name="fechaInicio" formControlName="fechaInicio">
+          </div>
+          <div class="form-group col-md-2">
+            <label for="inputEmail4" style="margin-bottom: 2px; font-size: 12px;">Fecha Termino</label>
+            <input [min]="minDate" [max]="maxDate" style="height: 30px; font-size: 12px;" type="date"
+              class="form-control" id="fechaFin" name="fechaFin" formControlName="fechaFin">
+          </div>
+
+          <div class="form-group col-md-3">
+            <label for="inputPassword4" style="margin-bottom: 2px; font-size: 12px;">Estado</label>
+            <select class="form-control" id="estadoId" name="estadoId" formControlName="estadoId"
+              style="height: 30px; font-size: 12px;">
+              <option value="0">[Seleccione un Estado]</option>
+              <option value="1">Entregado</option>
+              <option value="2">No Entregado</option>
+              <option value="-1">Todos</option>
+            </select>
+          </div>
+
+          <!-- <div class="col-md-3">
+            <label for="exampleFormControlInput1" style="margin-bottom: 2px;font-size: 12px;"></label>
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" id="rucContratista" name="rucContratista"
+                formControlName="rucContratista" autocomplete="off" style="height: 30px; font-size: 12px;">
+              <div class="input-group-prepend">
+                <button type="button" class="btn btn-danger" style="height: 30px; font-size: 12px;">Buscar</button>
+              </div>
+            </div>
+          </div> -->
+
+        </div>
+      </form>
+
+      <div class="box-body table-responsive no-padding">
+        <table datatable [dtOptions]="dtoptions" [dtTrigger]="dtTrigger" class="table table-hover">
+          <thead style="background-color:#343a40;color: #ffff;">
+            <tr>
+              <th style="font-size: 11px; padding: 4px;">Nro.Cons</th>
+              <th style="font-size: 11px; padding: 4px;">Cod.Reparto</th>
+              <th style="font-size: 11px; padding: 4px;">Fecha</th>
+              <th style="font-size: 11px; padding: 4px;">Nro.Pedido</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 200px; white-space: normal;">Cliente</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 200px; white-space: normal;">Direccion</th>
+              <th style="font-size: 11px; padding: 4px;">Telefono</th>
+              <th style="font-size: 11px; padding: 4px;">Departamento</th>
+              <th style="font-size: 11px; padding: 4px;">Provincia</th>
+              <th style="font-size: 11px; padding: 4px;">Distrito</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 200px; white-space: normal;">Articulo</th>
+              <th style="font-size: 11px; padding: 4px;">Cantidad</th>
+              <th style="font-size: 11px; padding: 4px;">Bultos</th>
+              <th style="font-size: 11px; padding: 4px;">Visita</th>
+              <th style="font-size: 11px; padding: 4px;">Prioridad</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 100px; white-space: normal;">Estado</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 100px; white-space: normal;">Motivo</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 200px; white-space: normal;">Responsable</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 200px; white-space: normal;">Observaciones</th>
+              <th style="font-size: 11px; padding: 4px; max-width: 200px; white-space: normal;">Vendedor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of listReparto">
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_idruta}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_cod_ruta}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_fecha_proc | date:'dd/MM/yyyy'}}</td>
+              <td style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+              [attr.title]="item.rrep_nro_pedido">
+                {{item.rrep_nro_pedido}}
+              </td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                [attr.title]="item.rrep_nom_cliente">
+                {{item.rrep_nom_cliente}}
+              </td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                [attr.title]="item.rrep_dir_cliente">
+                {{item.rrep_dir_cliente}}
+              </td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_tfn_cliente}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_dir_depart}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_dir_provin}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_dir_distrit}}</td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                [attr.title]="item.rrep_descripcion">
+                {{item.rrep_descripcion}}
+              </td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_cantidad}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_nrobultos}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_nro_visita}}</td>
+              <td style="font-size: 11px; padding: 4px;">{{item.rrep_nr_prioridad}}</td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                {{item.rrep_est_desc}}
+              </td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                {{item.rrep_mot_desc}}
+              </td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                [attr.title]="item.rrep_responsable">
+                {{item.rrep_responsable}}
+              </td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                [attr.title]="item.rrep_observacion">
+                {{item.rrep_observacion}}
+              </td>
+              <td
+                style="font-size: 11px; padding: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                [attr.title]="item.rrep_nom_vende">
+                {{item.rrep_nom_vende}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- /.card-body -->
+    <!-- <div class="card-footer">
+      Footer
+    </div> -->
+    <!-- /.card-footer-->
+  </div>
+  <!-- /.card -->
+</section>
+
+
+
+

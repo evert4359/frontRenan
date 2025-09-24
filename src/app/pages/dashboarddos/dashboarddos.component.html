@@ -1,0 +1,299 @@
+<section class="content">
+  <div class="card-body" style="padding-bottom: 5px;">
+
+    <form [formGroup]="formDashboard2">
+      <div class="form-row">
+        <!-- <div class="form-row col-md-6">
+          <div class="form-group">
+            <button type="button" class="btn-info btn-sm" style="margin-right: 3px;" title="Card"
+              (click)="graficoCabecera()">
+              <i class="fa fa-address-card"></i>
+            </button>
+          </div>
+          <div class="form-group">
+            <button type="button" class="btn-primary btn-sm" data-toggle="modal" title="Graficos"
+              (click)="graficoOpciones()" tyle="margin-right: 3px;">
+              <i class="fa fa-signal"></i>
+            </button>
+          </div>
+        </div> -->
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-2">
+          <label for="inputEmail4" style="margin-bottom: 2px; font-size: 12px;">Fecha Inicio</label>
+          <input style="height: 30px; font-size: 12px;" type="date" class="form-control" id="fechaInicio"
+            name="fechaInicio" formControlName="fechaInicio">
+        </div>
+        <div class="form-group col-md-2">
+          <label for="inputEmail4" style="margin-bottom: 2px; font-size: 12px;">Fecha Termino</label>
+          <input style="height: 30px; font-size: 12px;" type="date" class="form-control" id="fechaFin" name="fechaFin"
+            formControlName="fechaFin" (change)="changeFiltrarCombos()">
+        </div>
+        <div class="form-group col-md-3" style="margin-bottom: 0px;">
+          <label for="inputPassword4" style="margin-bottom: 2px;font-size: 12px;">Canal de Distribucion.</label>
+          <select class="form-control" id="canalId" name="canalId" formControlName="canalId" style="font-size: 12px;"
+          (change)="changeFiltrarCombos()">
+            <option value="-1">[Seleccionar Canal]</option>
+            <option *ngFor="let item of listCanal" value="{{item.idservicio}}">
+              {{item.nomservicio}}</option>
+          </select>
+        </div>
+        <div class="form-group col-md-3" style="margin-bottom: 0px;">
+          <label for="inputPassword4" style="margin-bottom: 2px;font-size: 12px;">Supervisor</label>
+          <div class="input-group mb-3">
+            <select class="form-control" id="supervisorId" name="supervisorId" formControlName="supervisorId"
+              style="font-size: 12px;">
+              <option value="-1">[Seleccionar supervisor]</option>
+              <option *ngFor="let item of listSupervisor" value="{{item.rrep_cod_respo}}">
+                {{item.supervisor}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group col-md-2" style="margin-bottom: 0px;">
+          <label for="inputPassword4" style="margin-bottom: 2px;font-size: 12px;">Zona</label>
+          <div class="input-group mb-3">
+            <select class="form-control" id="zonaId" name="zonaId" formControlName="zonaId" style="font-size: 12px;">
+              <option value="0">[Seleccionar zona]</option>
+              <option *ngFor="let item of listZona" value="{{item.zona}}">
+                {{item.zona}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group col-md-3" style="margin-bottom: 0px;">
+          <label for="inputPassword4" style="margin-bottom: 2px;font-size: 12px;">Ruta de despacho</label>
+          <div class="input-group mb-3">
+            <select class="form-control" id="rurtaId" name="rurtaId" formControlName="rurtaId" style="font-size: 12px;">
+              <option value="0">[Seleccionar ruta de despacho]</option>
+              <option *ngFor="let item of listRuta" value="{{item.ruta}}">
+                {{item.ruta}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group col-md-3" style="margin-bottom: 0px;">
+          <label for="inputPassword4" style="margin-bottom: 2px;font-size: 12px;">Chofer</label>
+          <div class="input-group mb-3">
+            <select class="form-control" id="choferId" name="choferId" formControlName="choferId"
+              style="font-size: 12px;">
+              <option value="-1">[Seleccionar chofer]</option>
+              <option *ngFor="let item of listChofer" value="{{item.idpersona}}">
+                {{item.chofer}}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group col-md-3" style="margin-bottom: 0px;">
+          <label for="inputPassword4" style="margin-bottom: 2px;font-size: 12px;">Vendedor</label>
+          <div class="input-group mb-3">
+            <select class="form-control" id="vendedorId" name="vendedorId" formControlName="vendedorId"
+              style="font-size: 12px;">
+              <option value="0">[Seleccionar vendedor]</option>
+              <option *ngFor="let item of listVendedor" value="{{item.rrep_cod_vende}}">
+                {{item.vendedor}}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <button type="button" class="btn-info btn-sm" style="margin-right: 3px;" title="Card"
+            (click)="graficoCabecera()">
+            <i class="fa fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <!-- Small boxes (Stat box) -->
+    <div class="row">
+      <div class="col-12 col-sm-6 col-md-2">
+        <div class="info-box">
+          <div class="info-box-content">
+            <span class="info-box-text">Total Despachado</span>
+            <span class="info-box-number" style="color:rgb(88, 240, 88);font-weight: bold;">
+              {{this.entregado}}
+            </span>
+            <span class="info-box-text">
+              <small>Despachos entregados</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-2">
+        <div class="info-box">
+          <div class="info-box-content">
+            <span class="info-box-text">Total No Despachado</span>
+            <span class="info-box-number" style="color:red;font-weight: bold;">
+              {{this.no_entregado}}
+            </span>
+            <span class="info-box-text">
+              <small>Despachos no entregados</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-2">
+        <div class="info-box">
+          <div class="info-box-content">
+            <span class="info-box-text">Total Parcial</span>
+            <span class="info-box-number" style="color:#F5B027;font-weight: bold;">
+              {{this.entrega_parcial}}
+            </span>
+            <span class="info-box-text">
+              <small>Despachos parciales</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-2">
+        <div class="info-box">
+          <div class="info-box-content">
+            <span class="info-box-text">Total Atendidos</span>
+            <span class="info-box-number" style="color:rgb(30, 50, 231);font-weight: bold;">
+              {{this.total}}
+            </span>
+            <span class="info-box-text">
+              <small>Suma de los 3 anteriores</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-2">
+        <div class="info-box">
+          <div class="info-box-content">
+            <span class="info-box-text">Tasa de Entrega</span>
+            <span class="info-box-number" style="color:rgb(6, 136, 6);font-weight: bold;">
+              {{this.porcentaje}}
+            </span>
+            <span class="info-box-text">
+              <small>Eficiencia de entrega</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-2">
+        <div class="info-box">
+          <div class="info-box-content">
+            <span class="info-box-text">Valor Total</span>
+            <span class="info-box-number" style="color:rgb(52, 24, 156);font-weight: bold;">
+              {{this.monto}}
+            </span>
+            <span class="info-box-text">
+              <small>Valor de ventas</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card" style="background-color: white;">
+          <div class="card-header">
+            <h3 class="card-title">Despachos por Chofer</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas #myChartChofer
+                style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+          <!-- /.card-body -->
+        </div>
+      </div>
+      <div class="col-md-6">
+
+        <div class="card" style="background-color: white;">
+          <div class="card-header">
+            <h3 class="card-title">Despachos por rutas</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas #myChartRuta style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;">
+              </canvas>
+            </div>
+          </div>
+          <!-- /.card-body -->
+        </div>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card" style="background-color: white;">
+          <div class="card-header">
+            <h3 class="card-title">Despachos por Zona</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas #myChartZona
+                style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card" style="background-color: white;">
+          <div class="card-header">
+            <h3 class="card-title">Estado de Despachos</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas #myChartEstado
+                style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card" style="background-color: white;">
+          <div class="card-header">
+            <h3 class="card-title">Motivo de no entrega</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas #myChartMotivo
+                style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card" style="background-color: white;">
+          <div class="card-header">
+            <h3 class="card-title">Motivo Entrega Parcial</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <canvas #myChartMotivoDos
+                style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+</section>
